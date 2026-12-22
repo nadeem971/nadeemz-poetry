@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cinzel", "Playfair Display", Georgia, serif;
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-editorial: "Playfair Display", "Cormorant Garamond", Georgia, serif;
+  --font-script: "Pinyon Script", "Cormorant Garamond", cursive;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --theme-bg: #070507;
+  --theme-bg-elevated: #100a0e;
+  --theme-bg-overlay: rgba(7, 5, 7, 0.72);
+  --theme-surface: rgba(18, 12, 16, 0.72);
+  --theme-border: rgba(207, 168, 95, 0.24);
+  --theme-accent: #cfa85f;
+  --theme-accent-bright: #e8cb8a;
+  --theme-accent-muted: #8d703b;
+  --theme-secondary: #7a1929;
+  --theme-text: #f2ece1;
+  --theme-text-muted: #b7aa9b;
+  --theme-glow-primary: rgba(122, 25, 41, 0.28);
+  --theme-glow-secondary: rgba(207, 168, 95, 0.16);
+  --theme-manuscript-bg: #120d10;
+  --theme-manuscript-ink: #ece2d0;
+  --theme-selection-bg: rgba(122, 25, 41, 0.65);
+
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    font-family: var(--font-serif);
+    scroll-behavior: smooth;
+    transition: background-color 900ms cubic-bezier(0.22, 1, 0.36, 1),
+      color 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body {
+    background-color: transparent;
+    color: var(--theme-text);
+    overflow-x: hidden;
+    min-height: 100vh;
+    transition: color 800ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  ::selection {
+    background: var(--theme-selection-bg);
+    color: var(--theme-accent-bright);
+  }
+
+  /* Refined custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--theme-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--theme-accent) 32%, transparent);
+    border: 2px solid var(--theme-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in srgb, var(--theme-accent) 55%, transparent);
+  }
+}
+
+/* Smooth theme-reactive utility classes */
+.theme-transition {
+  transition: background-color 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 850ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 800ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gold-foil-text {
+  background: linear-gradient(
+    180deg,
+    var(--theme-accent-bright) 0%,
+    var(--theme-accent) 52%,
+    var(--theme-accent-muted) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.gold-hairline {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--theme-accent-muted) 25%,
+    var(--theme-accent-bright) 50%,
+    var(--theme-accent-muted) 75%,
+    transparent 100%
+  );
+}
+
+/* Subtle vintage paper grain overlay (non-blocking) */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* Vintage aged parchment paper for manuscript reader light-mode option */
+.manuscript-parchment {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 248, 228, 0.55) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(168, 134, 82, 0.18) 0%, transparent 60%),
+    linear-gradient(180deg, #efe5ce 0%, #e7d9bc 50%, #dfd0b0 100%);
+  color: #241914;
+  box-shadow:
+    inset 0 0 90px rgba(96, 67, 32, 0.22),
+    0 30px 90px rgba(0, 0, 0, 0.65);
+}
+
+.manuscript-obsidian {
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--theme-glow-primary) 0%, transparent 58%),
+    linear-gradient(180deg, color-mix(in srgb, var(--theme-manuscript-bg) 96%, #000) 0%, var(--theme-manuscript-bg) 100%);
+  color: var(--theme-manuscript-ink);
+  box-shadow:
+    inset 0 0 80px rgba(0, 0, 0, 0.55),
+    0 30px 100px rgba(0, 0, 0, 0.72);
+}
+
+/* Drop cap styling for first verse line in manuscript reader */
+.poem-drop-cap::first-letter {
+  font-family: var(--font-display);
+  float: left;
+  font-size: 3.6rem;
+  line-height: 0.78;
+  padding-right: 0.55rem;
+  padding-top: 0.2rem;
+  color: var(--theme-accent);
+  font-weight: 500;
+}
+
+.manuscript-parchment .poem-drop-cap::first-letter {
+  color: #7a2626;
+}
+
+/* Ambient theme particle animations */
+@keyframes float-dust {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate3d(14px, -28px, 0);
+    opacity: 0.5;
+  }
+}
+
+@keyframes float-ember {
+  0% {
+    transform: translate3d(0, 12vh, 0) scale(0.8);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(38px, -110vh, 0) scale(0.35);
+    opacity: 0;
+  }
+}
+
+@keyframes drift-petal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.42;
+  }
+  85% {
+    opacity: 0.24;
+  }
+  100% {
+    transform: translate3d(110px, 110vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fall-rain {
+  0% {
+    transform: translate3d(0, -25vh, 0) rotate(14deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.24;
+  }
+  88% {
+    opacity: 0.14;
+  }
+  100% {
+    transform: translate3d(-120px, 120vh, 0) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle-star {
+  0%, 100% {
+    opacity: 0.14;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.25);
+  }
+}
+
+@keyframes rise-spark {
+  0% {
+    transform: translate3d(0, 10vh, 0);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-24px, -105vh, 0);
+    opacity: 0;
+  }
+}
+
+@keyframes slow-glow {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 200ms !important;
+    scroll-behavior: auto !important;
+  }
+}
